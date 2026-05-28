@@ -1,6 +1,6 @@
-# Habiat
+# Habitat
 
-## Environement Setup
+## Environment Setup
 
 All external tools are managed by [proto](https://moonrepo.dev/docs/proto) which installs the correct versions declared in [.prototools](.prototools). To get setup, run:
 
