@@ -80,6 +80,8 @@ func (s *storeImpl) orgFromModel(org *organization) (*orgImpl, error) {
 		db:              s.db,
 		signingSecret:   signingSecret,
 		handleSubdomain: org.HandleSubdomain,
+		loginMethod:     org.LoginMethod,
+		orgName:         org.Name,
 	}, nil
 }
 

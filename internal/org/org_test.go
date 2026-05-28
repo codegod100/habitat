@@ -21,6 +21,8 @@ func newTestOrg(t *testing.T) *orgImpl {
 	require.NoError(t, err)
 	s, err := NewOrg("test-org", nil, db, testSigningSecret)
 	require.NoError(t, err)
+	s.loginMethod = LoginMethodPassword
+	s.orgName = "Test Org"
 	return s
 }
 
@@ -33,6 +35,8 @@ func newTestOrgWithHive(t *testing.T) *orgImpl {
 	s, err := NewOrg("test-org", h, db, testSigningSecret)
 	require.NoError(t, err)
 	s.handleSubdomain = "testorg"
+	s.loginMethod = LoginMethodPassword
+	s.orgName = "Test Org"
 	return s
 }
 
@@ -153,7 +157,7 @@ func TestGenerateAndUseIdentityToken(t *testing.T) {
 	require.NoError(t, err)
 	require.NotEmpty(t, token)
 
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash, "")
 	require.NoError(t, err)
 
 	members, err := s.GetMembers(ctx)
@@ -168,9 +172,9 @@ func TestIdentityToken_CannotReuse(t *testing.T) {
 	token, err := s.IssueIdentityToken(ctx, did1, false, time.Now().Add(time.Hour))
 	require.NoError(t, err)
 
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash, "")
 	require.NoError(t, err)
-	_, err = s.CreateNewMemberIdentity(ctx, token, "bob", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "bob", testPasswordHash, "")
 	require.ErrorIs(t, err, ErrInvalidToken)
 }
 
@@ -183,9 +187,9 @@ func TestMintIdentity_DuplicateHandle(t *testing.T) {
 	token2, err := s.IssueIdentityToken(ctx, did1, false, time.Now().Add(time.Hour))
 	require.NoError(t, err)
 
-	_, err = s.CreateNewMemberIdentity(ctx, token1, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token1, "alice", testPasswordHash, "")
 	require.NoError(t, err)
-	_, err = s.CreateNewMemberIdentity(ctx, token2, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token2, "alice", testPasswordHash, "")
 	require.ErrorIs(t, err, hive.ErrNotCreated)
 }
 
@@ -196,11 +200,11 @@ func TestIdentityToken_Reusable(t *testing.T) {
 	token, err := s.IssueIdentityToken(ctx, did1, true, time.Now().Add(time.Hour))
 	require.NoError(t, err)
 
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash, "")
 	require.NoError(t, err)
-	_, err = s.CreateNewMemberIdentity(ctx, token, "bob", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "bob", testPasswordHash, "")
 	require.NoError(t, err)
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPasswordHash, "")
 	require.ErrorIs(t, err, hive.ErrNotCreated)
 }
 
@@ -211,7 +215,7 @@ func TestCreateNewMemberIdentity_AuthenticateMember(t *testing.T) {
 	token, err := s.IssueIdentityToken(ctx, did1, false, time.Now().Add(time.Hour))
 	require.NoError(t, err)
 
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPassword)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPassword, "")
 	require.NoError(t, err)
 
 	ok, err := s.AuthenticateMember(ctx, "alice.testorg.example.com", testPassword)

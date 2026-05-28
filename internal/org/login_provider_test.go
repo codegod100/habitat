@@ -32,7 +32,7 @@ func newTestLoginProvider(t *testing.T) (*LoginProvider, *orgImpl) {
 	s, err := NewStore(db, h, identity.DefaultDirectory(), "pear.example.com")
 	require.NoError(t, err)
 
-	orgId, _, err := s.CreateOrg(t.Context(), "test-org", "admin", "password", "", "", "testorg")
+	orgId, _, err := s.CreateOrg(t.Context(), "test-org", "admin", "password", "password", "", "testorg")
 	require.NoError(t, err)
 
 	scoped, err := s.GetOrg(context.Background(), orgId)
@@ -129,7 +129,7 @@ func mintMember(t *testing.T, s *orgImpl) {
 	ctx := context.Background()
 	token, err := s.IssueIdentityToken(ctx, did1, false, time.Now().Add(time.Hour))
 	require.NoError(t, err)
-	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPassword)
+	_, err = s.CreateNewMemberIdentity(ctx, token, "alice", testPassword, "")
 	require.NoError(t, err)
 }
 

@@ -57,7 +57,7 @@ type Org interface {
 	IsMember(ctx context.Context, did syntax.DID) (bool, error)
 
 	// GetMetadata returns general info about this org.
-	GetMetadata(ctx context.Context) habitat.NetworkHabitatOrgGetMetadataOutput
+	GetMetadata(ctx context.Context, domain string) habitat.NetworkHabitatOrgGetMetadataOutput
 
 	// LoginMethod returns how users authenticate: "atproto", "google", or "password".
 	LoginMethod(ctx context.Context) LoginMethod
@@ -74,6 +74,7 @@ type Org interface {
 		token string,
 		internalHandle string,
 		password string,
+		loginID string,
 	) (*identity.Identity, error)
 
 	db.Store[Org]
@@ -81,7 +82,11 @@ type Org interface {
 
 type inviteTokenClaims struct {
 	jwt.Claims
-	Reusable bool `json:"reusable"`
+	Reusable        bool   `json:"reusable"`
+	LoginMethod     string `json:"loginMethod"`
+	HandleSubdomain string `json:"handleSubdomain"`
+	OrgId           string `json:"orgId"`
+	Name            string `json:"name,omitempty"`
 }
 
 type orgImpl struct {
@@ -90,6 +95,8 @@ type orgImpl struct {
 	db              *gorm.DB
 	signingSecret   []byte
 	handleSubdomain string
+	loginMethod     LoginMethod
+	orgName         string
 }
 
 var _ Org = &orgImpl{}
@@ -111,23 +118,18 @@ func NewOrg(
 	}, nil
 }
 
-func (s *orgImpl) GetMetadata(ctx context.Context) habitat.NetworkHabitatOrgGetMetadataOutput {
-	var org organization
-	if err := s.db.WithContext(ctx).First(&org, "id = ?", s.orgID).Error; err != nil {
-		return habitat.NetworkHabitatOrgGetMetadataOutput{}
-	}
+func (s *orgImpl) GetMetadata(ctx context.Context, domain string) habitat.NetworkHabitatOrgGetMetadataOutput {
 	return habitat.NetworkHabitatOrgGetMetadataOutput{
-		Domain: org.HandleSubdomain,
-		Name:   org.Name,
+		Domain:          domain,
+		Name:            s.orgName,
+		LoginMethod:     string(s.loginMethod),
+		HandleSubdomain: s.handleSubdomain,
+		OrgId:           s.orgID,
 	}
 }
 
 func (s *orgImpl) LoginMethod(ctx context.Context) LoginMethod {
-	var org organization
-	if err := s.db.WithContext(ctx).First(&org, "id = ?", s.orgID).Error; err != nil {
-		return "password" // safe default
-	}
-	return org.LoginMethod
+	return s.loginMethod
 }
 
 func (s *orgImpl) AddAdmin(ctx context.Context, admin syntax.DID) error {
@@ -315,7 +317,11 @@ func (s *orgImpl) IssueIdentityToken(
 			Issuer: caller.String(),
 			Expiry: jwt.NewNumericDate(expiresAt),
 		},
-		Reusable: reusable,
+		Reusable:        reusable,
+		LoginMethod:     string(s.loginMethod),
+		HandleSubdomain: s.handleSubdomain,
+		OrgId:           s.orgID,
+		Name:            s.orgName,
 	}
 	return jwt.Signed(sig).Claims(claims).CompactSerialize()
 }
@@ -326,26 +332,40 @@ func (s *orgImpl) CreateNewMemberIdentity(
 	token string,
 	internalHandle string,
 	password string,
+	loginID string,
 ) (*identity.Identity, error) {
-	// Validate the token
 	if err := s.validateIdentityToken(ctx, token); err != nil {
 		return nil, err
 	}
 
-	passwordHash, err := hashPassword(password)
-	if err != nil {
-		return nil, err
+	var memberLoginID string
+	switch s.LoginMethod(ctx) {
+	case LoginMethodPassword:
+		if password == "" {
+			return nil, errors.New("password is required for password login method")
+		}
+		hash, err := hashPassword(password)
+		if err != nil {
+			return nil, err
+		}
+		memberLoginID = hash
+	case LoginMethodAtproto, LoginMethodGoogle:
+		if loginID == "" {
+			return nil, fmt.Errorf("loginID is required for %s login method", s.LoginMethod(ctx))
+		}
+		memberLoginID = loginID
+	default:
+		return nil, fmt.Errorf("unknown login method: %s", s.LoginMethod(ctx))
 	}
 
 	var id *identity.Identity
-	err = s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
-		// If token is valid, call into hive to mint the new identity and serve it
+	err := s.db.WithContext(ctx).Transaction(func(tx *gorm.DB) error {
 		newId, err := s.hive.WithTx(tx).MintIdentity(internalHandle, s.handleSubdomain)
 		if err != nil {
 			return fmt.Errorf("mint identity: %w", err)
 		}
 		id = newId
-		return s.addMemberTx(ctx, tx, id.DID, passwordHash)
+		return s.addMemberTx(ctx, tx, id.DID, memberLoginID)
 	})
 	if err != nil {
 		return nil, err
