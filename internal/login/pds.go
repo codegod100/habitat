@@ -47,15 +47,15 @@ func (p *pdsProvider) Authorize(
 	// that identity's PDS for the OAuth flow. If no loginID (e.g. everyone org),
 	// use the identity as-is.
 	if loginID != "" {
-		publicDID, err := syntax.ParseDID(loginID)
+		atid, err := syntax.ParseAtIdentifier(loginID)
 		if err != nil {
 			return "", nil, fmt.Errorf("parse loginID: %w", err)
 		}
-		publicID, err := p.dir.LookupDID(ctx, publicDID)
+		did, err := p.dir.Lookup(ctx, atid)
 		if err != nil {
 			return "", nil, fmt.Errorf("lookup loginID: %w", err)
 		}
-		id = publicID
+		id = did
 	}
 
 	dpopKey, err := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
