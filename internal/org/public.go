@@ -23,7 +23,7 @@ func (e *everyoneOrg) LoginMethod(_ context.Context) LoginMethod {
 }
 
 // GetMetadata implements Org.
-func (e *everyoneOrg) GetMetadata() habitat.NetworkHabitatOrgGetMetadataOutput {
+func (e *everyoneOrg) GetMetadata(_ context.Context) habitat.NetworkHabitatOrgGetMetadataOutput {
 	return habitat.NetworkHabitatOrgGetMetadataOutput{}
 }
 

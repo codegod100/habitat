@@ -8,6 +8,6 @@ frontend.local.habitat.network {
 pear.local.habitat.network {
 	reverse_proxy 127.0.0.1:8000
 	tls internal {
-        on_demand
-    }
+		on_demand
+	}
 }

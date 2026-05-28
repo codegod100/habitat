@@ -13,6 +13,7 @@ import (
 	"github.com/bluesky-social/indigo/atproto/syntax"
 	jose "github.com/go-jose/go-jose/v3"
 	"github.com/go-jose/go-jose/v3/jwt"
+	"github.com/habitat-network/habitat/api/habitat"
 	"github.com/habitat-network/habitat/internal/db"
 	"github.com/habitat-network/habitat/internal/hive"
 	"gorm.io/gorm"
@@ -43,14 +44,10 @@ func isDuplicateError(err error) bool {
 
 // Org represents a single organization on a pear instance.
 type Org interface {
-	// Any app-level / further authz (like teams in an org) should happen using our clique permissions model.
-	// The authz in this package is only for managing identities in the
-	// In the future, we may not want to be so prescriptive about the admin / member setup.
+	// Any app-level / further authz (like teams in an org) should happen using our permissions model.
 
-	// This is exported because other packages may want to do membership lookup
 	AddAdmin(ctx context.Context, admin syntax.DID) error
 	// Only support adding members through CreateNewMemberIdentity for now
-	// AddMembers(ctx context.Context, members []syntax.DID) error
 	GetAdmins(ctx context.Context) ([]syntax.DID, error)
 	GetMembers(ctx context.Context) ([]syntax.DID, error)
 	RemoveAdmin(ctx context.Context, admin syntax.DID) error
@@ -58,6 +55,9 @@ type Org interface {
 	DowngradeAdmin(ctx context.Context, admin syntax.DID) error
 	IsAdmin(ctx context.Context, did syntax.DID) (bool, error)
 	IsMember(ctx context.Context, did syntax.DID) (bool, error)
+
+	// GetMetadata returns general info about this org.
+	GetMetadata(ctx context.Context) habitat.NetworkHabitatOrgGetMetadataOutput
 
 	// LoginMethod returns how users authenticate: "atproto", "google", or "password".
 	LoginMethod(ctx context.Context) LoginMethod
@@ -109,6 +109,17 @@ func NewOrg(
 		db:            db,
 		signingSecret: signingSecret,
 	}, nil
+}
+
+func (s *orgImpl) GetMetadata(ctx context.Context) habitat.NetworkHabitatOrgGetMetadataOutput {
+	var org organization
+	if err := s.db.WithContext(ctx).First(&org, "id = ?", s.orgID).Error; err != nil {
+		return habitat.NetworkHabitatOrgGetMetadataOutput{}
+	}
+	return habitat.NetworkHabitatOrgGetMetadataOutput{
+		Domain: org.HandleSubdomain,
+		Name:   org.Name,
+	}
 }
 
 func (s *orgImpl) LoginMethod(ctx context.Context) LoginMethod {
