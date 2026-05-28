@@ -297,7 +297,9 @@ func (o *OAuthServer) HandleAuthorize(
 		utils.LogAndHTTPError(w, err, "failed to parse handle", http.StatusBadRequest)
 		return
 	}
-	id, err := o.directory.Lookup(ctx, atid)
+
+	// directory caches errors, so don't pass in the real context
+	id, err := o.directory.Lookup(context.Background(), atid)
 	if err != nil {
 		o.metrics.authorizeErr(err, "lookup_atid")
 		utils.LogAndHTTPError(w, err, "failed to lookup identity", http.StatusInternalServerError)

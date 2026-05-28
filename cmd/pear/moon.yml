@@ -16,7 +16,6 @@ tasks:
       HABITAT_DOMAIN: pear.local.habitat.network
       HABITAT_PRETTY_LOGS: 'true'
     deps:
-    - postgres
     - root:caddy
     - target: oauth_client_metadata:start
       env:
