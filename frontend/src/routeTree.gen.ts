@@ -8,516 +8,516 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as OnboardRouteImport } from './routes/onboard'
-import { Route as OauthLoginRouteImport } from './routes/oauth-login'
-import { Route as LoginRouteImport } from './routes/login'
-import { Route as ExploreRouteImport } from './routes/explore'
-import { Route as DevtoolsRouteImport } from './routes/devtools'
-import { Route as RequireAuthRouteImport } from './routes/_requireAuth'
-import { Route as RequireAuthIndexRouteImport } from './routes/_requireAuth/index'
-import { Route as OrgJoinRouteImport } from './routes/org/join'
-import { Route as OrgCreateRouteImport } from './routes/org/create'
-import { Route as LoginHabitatRouteImport } from './routes/login/habitat'
-import { Route as RequireAuthPermissionsRouteImport } from './routes/_requireAuth/permissions'
-import { Route as RequireAuthDataRouteImport } from './routes/_requireAuth/data'
-import { Route as RequireAuthForwardingTestRouteImport } from './routes/_requireAuth/_forwarding-test'
-import { Route as RequireAuthPermissionsIndexRouteImport } from './routes/_requireAuth/permissions/index'
-import { Route as RequireAuthPearTestIndexRouteImport } from './routes/_requireAuth/pear-test/index'
-import { Route as RequireAuthOrgIndexRouteImport } from './routes/_requireAuth/org/index'
-import { Route as RequireAuthCollectionsIndexRouteImport } from './routes/_requireAuth/collections/index'
-import { Route as RequireAuthBlobTestIndexRouteImport } from './routes/_requireAuth/blob-test/index'
-import { Route as RequireAuthPermissionsPeopleRouteImport } from './routes/_requireAuth/permissions/people'
-import { Route as RequireAuthPermissionsLexiconsRouteImport } from './routes/_requireAuth/permissions/lexicons'
-import { Route as RequireAuthPearTestViewRouteImport } from './routes/_requireAuth/pear-test/view'
-import { Route as RequireAuthCollectionsCollectionRouteImport } from './routes/_requireAuth/collections/$collection'
-import { Route as RequireAuthPermissionsLexiconsIndexRouteImport } from './routes/_requireAuth/permissions/lexicons/index'
-import { Route as RequireAuthPermissionsPeopleDidRouteImport } from './routes/_requireAuth/permissions/people/$did'
-import { Route as RequireAuthPermissionsLexiconsCollectionRouteImport } from './routes/_requireAuth/permissions/lexicons/$collection'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as OnboardRouteImport } from "./routes/onboard";
+import { Route as OauthLoginRouteImport } from "./routes/oauth-login";
+import { Route as LoginRouteImport } from "./routes/login";
+import { Route as ExploreRouteImport } from "./routes/explore";
+import { Route as DevtoolsRouteImport } from "./routes/devtools";
+import { Route as RequireAuthRouteImport } from "./routes/_requireAuth";
+import { Route as RequireAuthIndexRouteImport } from "./routes/_requireAuth/index";
+import { Route as OrgJoinRouteImport } from "./routes/org/join";
+import { Route as OrgCreateRouteImport } from "./routes/org/create";
+import { Route as LoginHabitatRouteImport } from "./routes/login/habitat";
+import { Route as RequireAuthPermissionsRouteImport } from "./routes/_requireAuth/permissions";
+import { Route as RequireAuthDataRouteImport } from "./routes/_requireAuth/data";
+import { Route as RequireAuthForwardingTestRouteImport } from "./routes/_requireAuth/_forwarding-test";
+import { Route as RequireAuthPermissionsIndexRouteImport } from "./routes/_requireAuth/permissions/index";
+import { Route as RequireAuthPearTestIndexRouteImport } from "./routes/_requireAuth/pear-test/index";
+import { Route as RequireAuthOrgIndexRouteImport } from "./routes/_requireAuth/org/index";
+import { Route as RequireAuthCollectionsIndexRouteImport } from "./routes/_requireAuth/collections/index";
+import { Route as RequireAuthBlobTestIndexRouteImport } from "./routes/_requireAuth/blob-test/index";
+import { Route as RequireAuthPermissionsPeopleRouteImport } from "./routes/_requireAuth/permissions/people";
+import { Route as RequireAuthPermissionsLexiconsRouteImport } from "./routes/_requireAuth/permissions/lexicons";
+import { Route as RequireAuthPearTestViewRouteImport } from "./routes/_requireAuth/pear-test/view";
+import { Route as RequireAuthCollectionsCollectionRouteImport } from "./routes/_requireAuth/collections/$collection";
+import { Route as RequireAuthPermissionsLexiconsIndexRouteImport } from "./routes/_requireAuth/permissions/lexicons/index";
+import { Route as RequireAuthPermissionsPeopleDidRouteImport } from "./routes/_requireAuth/permissions/people/$did";
+import { Route as RequireAuthPermissionsLexiconsCollectionRouteImport } from "./routes/_requireAuth/permissions/lexicons/$collection";
 
 const OnboardRoute = OnboardRouteImport.update({
-  id: '/onboard',
-  path: '/onboard',
+  id: "/onboard",
+  path: "/onboard",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const OauthLoginRoute = OauthLoginRouteImport.update({
-  id: '/oauth-login',
-  path: '/oauth-login',
+  id: "/oauth-login",
+  path: "/oauth-login",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+  id: "/login",
+  path: "/login",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const ExploreRoute = ExploreRouteImport.update({
-  id: '/explore',
-  path: '/explore',
+  id: "/explore",
+  path: "/explore",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const DevtoolsRoute = DevtoolsRouteImport.update({
-  id: '/devtools',
-  path: '/devtools',
+  id: "/devtools",
+  path: "/devtools",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const RequireAuthRoute = RequireAuthRouteImport.update({
-  id: '/_requireAuth',
+  id: "/_requireAuth",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const RequireAuthIndexRoute = RequireAuthIndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => RequireAuthRoute,
-} as any)
+} as any);
 const OrgJoinRoute = OrgJoinRouteImport.update({
-  id: '/org/join',
-  path: '/org/join',
+  id: "/org/join",
+  path: "/org/join",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const OrgCreateRoute = OrgCreateRouteImport.update({
-  id: '/org/create',
-  path: '/org/create',
+  id: "/org/create",
+  path: "/org/create",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const LoginHabitatRoute = LoginHabitatRouteImport.update({
-  id: '/habitat',
-  path: '/habitat',
+  id: "/habitat",
+  path: "/habitat",
   getParentRoute: () => LoginRoute,
-} as any)
+} as any);
 const RequireAuthPermissionsRoute = RequireAuthPermissionsRouteImport.update({
-  id: '/permissions',
-  path: '/permissions',
+  id: "/permissions",
+  path: "/permissions",
   getParentRoute: () => RequireAuthRoute,
-} as any)
+} as any);
 const RequireAuthDataRoute = RequireAuthDataRouteImport.update({
-  id: '/data',
-  path: '/data',
+  id: "/data",
+  path: "/data",
   getParentRoute: () => RequireAuthRoute,
-} as any)
+} as any);
 const RequireAuthForwardingTestRoute =
   RequireAuthForwardingTestRouteImport.update({
-    id: '/_forwarding-test',
+    id: "/_forwarding-test",
     getParentRoute: () => RequireAuthRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsIndexRoute =
   RequireAuthPermissionsIndexRouteImport.update({
-    id: '/',
-    path: '/',
+    id: "/",
+    path: "/",
     getParentRoute: () => RequireAuthPermissionsRoute,
-  } as any)
+  } as any);
 const RequireAuthPearTestIndexRoute =
   RequireAuthPearTestIndexRouteImport.update({
-    id: '/pear-test/',
-    path: '/pear-test/',
+    id: "/pear-test/",
+    path: "/pear-test/",
     getParentRoute: () => RequireAuthRoute,
-  } as any)
+  } as any);
 const RequireAuthOrgIndexRoute = RequireAuthOrgIndexRouteImport.update({
-  id: '/org/',
-  path: '/org/',
+  id: "/org/",
+  path: "/org/",
   getParentRoute: () => RequireAuthRoute,
-} as any)
+} as any);
 const RequireAuthCollectionsIndexRoute =
   RequireAuthCollectionsIndexRouteImport.update({
-    id: '/collections/',
-    path: '/collections/',
+    id: "/collections/",
+    path: "/collections/",
     getParentRoute: () => RequireAuthRoute,
-  } as any)
+  } as any);
 const RequireAuthBlobTestIndexRoute =
   RequireAuthBlobTestIndexRouteImport.update({
-    id: '/blob-test/',
-    path: '/blob-test/',
+    id: "/blob-test/",
+    path: "/blob-test/",
     getParentRoute: () => RequireAuthRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsPeopleRoute =
   RequireAuthPermissionsPeopleRouteImport.update({
-    id: '/people',
-    path: '/people',
+    id: "/people",
+    path: "/people",
     getParentRoute: () => RequireAuthPermissionsRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsLexiconsRoute =
   RequireAuthPermissionsLexiconsRouteImport.update({
-    id: '/lexicons',
-    path: '/lexicons',
+    id: "/lexicons",
+    path: "/lexicons",
     getParentRoute: () => RequireAuthPermissionsRoute,
-  } as any)
+  } as any);
 const RequireAuthPearTestViewRoute = RequireAuthPearTestViewRouteImport.update({
-  id: '/pear-test/view',
-  path: '/pear-test/view',
+  id: "/pear-test/view",
+  path: "/pear-test/view",
   getParentRoute: () => RequireAuthRoute,
-} as any)
+} as any);
 const RequireAuthCollectionsCollectionRoute =
   RequireAuthCollectionsCollectionRouteImport.update({
-    id: '/collections/$collection',
-    path: '/collections/$collection',
+    id: "/collections/$collection",
+    path: "/collections/$collection",
     getParentRoute: () => RequireAuthRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsLexiconsIndexRoute =
   RequireAuthPermissionsLexiconsIndexRouteImport.update({
-    id: '/',
-    path: '/',
+    id: "/",
+    path: "/",
     getParentRoute: () => RequireAuthPermissionsLexiconsRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsPeopleDidRoute =
   RequireAuthPermissionsPeopleDidRouteImport.update({
-    id: '/$did',
-    path: '/$did',
+    id: "/$did",
+    path: "/$did",
     getParentRoute: () => RequireAuthPermissionsPeopleRoute,
-  } as any)
+  } as any);
 const RequireAuthPermissionsLexiconsCollectionRoute =
   RequireAuthPermissionsLexiconsCollectionRouteImport.update({
-    id: '/$collection',
-    path: '/$collection',
+    id: "/$collection",
+    path: "/$collection",
     getParentRoute: () => RequireAuthPermissionsLexiconsRoute,
-  } as any)
+  } as any);
 
 export interface FileRoutesByFullPath {
-  '/devtools': typeof DevtoolsRoute
-  '/explore': typeof ExploreRoute
-  '/login': typeof LoginRouteWithChildren
-  '/oauth-login': typeof OauthLoginRoute
-  '/onboard': typeof OnboardRoute
-  '/data': typeof RequireAuthDataRoute
-  '/permissions': typeof RequireAuthPermissionsRouteWithChildren
-  '/login/habitat': typeof LoginHabitatRoute
-  '/org/create': typeof OrgCreateRoute
-  '/org/join': typeof OrgJoinRoute
-  '/': typeof RequireAuthIndexRoute
-  '/collections/$collection': typeof RequireAuthCollectionsCollectionRoute
-  '/pear-test/view': typeof RequireAuthPearTestViewRoute
-  '/permissions/lexicons': typeof RequireAuthPermissionsLexiconsRouteWithChildren
-  '/permissions/people': typeof RequireAuthPermissionsPeopleRouteWithChildren
-  '/blob-test': typeof RequireAuthBlobTestIndexRoute
-  '/collections': typeof RequireAuthCollectionsIndexRoute
-  '/org': typeof RequireAuthOrgIndexRoute
-  '/pear-test': typeof RequireAuthPearTestIndexRoute
-  '/permissions/': typeof RequireAuthPermissionsIndexRoute
-  '/permissions/lexicons/$collection': typeof RequireAuthPermissionsLexiconsCollectionRoute
-  '/permissions/people/$did': typeof RequireAuthPermissionsPeopleDidRoute
-  '/permissions/lexicons/': typeof RequireAuthPermissionsLexiconsIndexRoute
+  "/devtools": typeof DevtoolsRoute;
+  "/explore": typeof ExploreRoute;
+  "/login": typeof LoginRouteWithChildren;
+  "/oauth-login": typeof OauthLoginRoute;
+  "/onboard": typeof OnboardRoute;
+  "/data": typeof RequireAuthDataRoute;
+  "/permissions": typeof RequireAuthPermissionsRouteWithChildren;
+  "/login/habitat": typeof LoginHabitatRoute;
+  "/org/create": typeof OrgCreateRoute;
+  "/org/join": typeof OrgJoinRoute;
+  "/": typeof RequireAuthIndexRoute;
+  "/collections/$collection": typeof RequireAuthCollectionsCollectionRoute;
+  "/pear-test/view": typeof RequireAuthPearTestViewRoute;
+  "/permissions/lexicons": typeof RequireAuthPermissionsLexiconsRouteWithChildren;
+  "/permissions/people": typeof RequireAuthPermissionsPeopleRouteWithChildren;
+  "/blob-test": typeof RequireAuthBlobTestIndexRoute;
+  "/collections": typeof RequireAuthCollectionsIndexRoute;
+  "/org": typeof RequireAuthOrgIndexRoute;
+  "/pear-test": typeof RequireAuthPearTestIndexRoute;
+  "/permissions/": typeof RequireAuthPermissionsIndexRoute;
+  "/permissions/lexicons/$collection": typeof RequireAuthPermissionsLexiconsCollectionRoute;
+  "/permissions/people/$did": typeof RequireAuthPermissionsPeopleDidRoute;
+  "/permissions/lexicons/": typeof RequireAuthPermissionsLexiconsIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/devtools': typeof DevtoolsRoute
-  '/explore': typeof ExploreRoute
-  '/login': typeof LoginRouteWithChildren
-  '/oauth-login': typeof OauthLoginRoute
-  '/onboard': typeof OnboardRoute
-  '/data': typeof RequireAuthDataRoute
-  '/login/habitat': typeof LoginHabitatRoute
-  '/org/create': typeof OrgCreateRoute
-  '/org/join': typeof OrgJoinRoute
-  '/': typeof RequireAuthIndexRoute
-  '/collections/$collection': typeof RequireAuthCollectionsCollectionRoute
-  '/pear-test/view': typeof RequireAuthPearTestViewRoute
-  '/permissions/people': typeof RequireAuthPermissionsPeopleRouteWithChildren
-  '/blob-test': typeof RequireAuthBlobTestIndexRoute
-  '/collections': typeof RequireAuthCollectionsIndexRoute
-  '/org': typeof RequireAuthOrgIndexRoute
-  '/pear-test': typeof RequireAuthPearTestIndexRoute
-  '/permissions': typeof RequireAuthPermissionsIndexRoute
-  '/permissions/lexicons/$collection': typeof RequireAuthPermissionsLexiconsCollectionRoute
-  '/permissions/people/$did': typeof RequireAuthPermissionsPeopleDidRoute
-  '/permissions/lexicons': typeof RequireAuthPermissionsLexiconsIndexRoute
+  "/devtools": typeof DevtoolsRoute;
+  "/explore": typeof ExploreRoute;
+  "/login": typeof LoginRouteWithChildren;
+  "/oauth-login": typeof OauthLoginRoute;
+  "/onboard": typeof OnboardRoute;
+  "/data": typeof RequireAuthDataRoute;
+  "/login/habitat": typeof LoginHabitatRoute;
+  "/org/create": typeof OrgCreateRoute;
+  "/org/join": typeof OrgJoinRoute;
+  "/": typeof RequireAuthIndexRoute;
+  "/collections/$collection": typeof RequireAuthCollectionsCollectionRoute;
+  "/pear-test/view": typeof RequireAuthPearTestViewRoute;
+  "/permissions/people": typeof RequireAuthPermissionsPeopleRouteWithChildren;
+  "/blob-test": typeof RequireAuthBlobTestIndexRoute;
+  "/collections": typeof RequireAuthCollectionsIndexRoute;
+  "/org": typeof RequireAuthOrgIndexRoute;
+  "/pear-test": typeof RequireAuthPearTestIndexRoute;
+  "/permissions": typeof RequireAuthPermissionsIndexRoute;
+  "/permissions/lexicons/$collection": typeof RequireAuthPermissionsLexiconsCollectionRoute;
+  "/permissions/people/$did": typeof RequireAuthPermissionsPeopleDidRoute;
+  "/permissions/lexicons": typeof RequireAuthPermissionsLexiconsIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/_requireAuth': typeof RequireAuthRouteWithChildren
-  '/devtools': typeof DevtoolsRoute
-  '/explore': typeof ExploreRoute
-  '/login': typeof LoginRouteWithChildren
-  '/oauth-login': typeof OauthLoginRoute
-  '/onboard': typeof OnboardRoute
-  '/_requireAuth/_forwarding-test': typeof RequireAuthForwardingTestRoute
-  '/_requireAuth/data': typeof RequireAuthDataRoute
-  '/_requireAuth/permissions': typeof RequireAuthPermissionsRouteWithChildren
-  '/login/habitat': typeof LoginHabitatRoute
-  '/org/create': typeof OrgCreateRoute
-  '/org/join': typeof OrgJoinRoute
-  '/_requireAuth/': typeof RequireAuthIndexRoute
-  '/_requireAuth/collections/$collection': typeof RequireAuthCollectionsCollectionRoute
-  '/_requireAuth/pear-test/view': typeof RequireAuthPearTestViewRoute
-  '/_requireAuth/permissions/lexicons': typeof RequireAuthPermissionsLexiconsRouteWithChildren
-  '/_requireAuth/permissions/people': typeof RequireAuthPermissionsPeopleRouteWithChildren
-  '/_requireAuth/blob-test/': typeof RequireAuthBlobTestIndexRoute
-  '/_requireAuth/collections/': typeof RequireAuthCollectionsIndexRoute
-  '/_requireAuth/org/': typeof RequireAuthOrgIndexRoute
-  '/_requireAuth/pear-test/': typeof RequireAuthPearTestIndexRoute
-  '/_requireAuth/permissions/': typeof RequireAuthPermissionsIndexRoute
-  '/_requireAuth/permissions/lexicons/$collection': typeof RequireAuthPermissionsLexiconsCollectionRoute
-  '/_requireAuth/permissions/people/$did': typeof RequireAuthPermissionsPeopleDidRoute
-  '/_requireAuth/permissions/lexicons/': typeof RequireAuthPermissionsLexiconsIndexRoute
+  __root__: typeof rootRouteImport;
+  "/_requireAuth": typeof RequireAuthRouteWithChildren;
+  "/devtools": typeof DevtoolsRoute;
+  "/explore": typeof ExploreRoute;
+  "/login": typeof LoginRouteWithChildren;
+  "/oauth-login": typeof OauthLoginRoute;
+  "/onboard": typeof OnboardRoute;
+  "/_requireAuth/_forwarding-test": typeof RequireAuthForwardingTestRoute;
+  "/_requireAuth/data": typeof RequireAuthDataRoute;
+  "/_requireAuth/permissions": typeof RequireAuthPermissionsRouteWithChildren;
+  "/login/habitat": typeof LoginHabitatRoute;
+  "/org/create": typeof OrgCreateRoute;
+  "/org/join": typeof OrgJoinRoute;
+  "/_requireAuth/": typeof RequireAuthIndexRoute;
+  "/_requireAuth/collections/$collection": typeof RequireAuthCollectionsCollectionRoute;
+  "/_requireAuth/pear-test/view": typeof RequireAuthPearTestViewRoute;
+  "/_requireAuth/permissions/lexicons": typeof RequireAuthPermissionsLexiconsRouteWithChildren;
+  "/_requireAuth/permissions/people": typeof RequireAuthPermissionsPeopleRouteWithChildren;
+  "/_requireAuth/blob-test/": typeof RequireAuthBlobTestIndexRoute;
+  "/_requireAuth/collections/": typeof RequireAuthCollectionsIndexRoute;
+  "/_requireAuth/org/": typeof RequireAuthOrgIndexRoute;
+  "/_requireAuth/pear-test/": typeof RequireAuthPearTestIndexRoute;
+  "/_requireAuth/permissions/": typeof RequireAuthPermissionsIndexRoute;
+  "/_requireAuth/permissions/lexicons/$collection": typeof RequireAuthPermissionsLexiconsCollectionRoute;
+  "/_requireAuth/permissions/people/$did": typeof RequireAuthPermissionsPeopleDidRoute;
+  "/_requireAuth/permissions/lexicons/": typeof RequireAuthPermissionsLexiconsIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/devtools'
-    | '/explore'
-    | '/login'
-    | '/oauth-login'
-    | '/onboard'
-    | '/data'
-    | '/permissions'
-    | '/login/habitat'
-    | '/org/create'
-    | '/org/join'
-    | '/'
-    | '/collections/$collection'
-    | '/pear-test/view'
-    | '/permissions/lexicons'
-    | '/permissions/people'
-    | '/blob-test'
-    | '/collections'
-    | '/org'
-    | '/pear-test'
-    | '/permissions/'
-    | '/permissions/lexicons/$collection'
-    | '/permissions/people/$did'
-    | '/permissions/lexicons/'
-  fileRoutesByTo: FileRoutesByTo
+    | "/devtools"
+    | "/explore"
+    | "/login"
+    | "/oauth-login"
+    | "/onboard"
+    | "/data"
+    | "/permissions"
+    | "/login/habitat"
+    | "/org/create"
+    | "/org/join"
+    | "/"
+    | "/collections/$collection"
+    | "/pear-test/view"
+    | "/permissions/lexicons"
+    | "/permissions/people"
+    | "/blob-test"
+    | "/collections"
+    | "/org"
+    | "/pear-test"
+    | "/permissions/"
+    | "/permissions/lexicons/$collection"
+    | "/permissions/people/$did"
+    | "/permissions/lexicons/";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/devtools'
-    | '/explore'
-    | '/login'
-    | '/oauth-login'
-    | '/onboard'
-    | '/data'
-    | '/login/habitat'
-    | '/org/create'
-    | '/org/join'
-    | '/'
-    | '/collections/$collection'
-    | '/pear-test/view'
-    | '/permissions/people'
-    | '/blob-test'
-    | '/collections'
-    | '/org'
-    | '/pear-test'
-    | '/permissions'
-    | '/permissions/lexicons/$collection'
-    | '/permissions/people/$did'
-    | '/permissions/lexicons'
+    | "/devtools"
+    | "/explore"
+    | "/login"
+    | "/oauth-login"
+    | "/onboard"
+    | "/data"
+    | "/login/habitat"
+    | "/org/create"
+    | "/org/join"
+    | "/"
+    | "/collections/$collection"
+    | "/pear-test/view"
+    | "/permissions/people"
+    | "/blob-test"
+    | "/collections"
+    | "/org"
+    | "/pear-test"
+    | "/permissions"
+    | "/permissions/lexicons/$collection"
+    | "/permissions/people/$did"
+    | "/permissions/lexicons";
   id:
-    | '__root__'
-    | '/_requireAuth'
-    | '/devtools'
-    | '/explore'
-    | '/login'
-    | '/oauth-login'
-    | '/onboard'
-    | '/_requireAuth/_forwarding-test'
-    | '/_requireAuth/data'
-    | '/_requireAuth/permissions'
-    | '/login/habitat'
-    | '/org/create'
-    | '/org/join'
-    | '/_requireAuth/'
-    | '/_requireAuth/collections/$collection'
-    | '/_requireAuth/pear-test/view'
-    | '/_requireAuth/permissions/lexicons'
-    | '/_requireAuth/permissions/people'
-    | '/_requireAuth/blob-test/'
-    | '/_requireAuth/collections/'
-    | '/_requireAuth/org/'
-    | '/_requireAuth/pear-test/'
-    | '/_requireAuth/permissions/'
-    | '/_requireAuth/permissions/lexicons/$collection'
-    | '/_requireAuth/permissions/people/$did'
-    | '/_requireAuth/permissions/lexicons/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/_requireAuth"
+    | "/devtools"
+    | "/explore"
+    | "/login"
+    | "/oauth-login"
+    | "/onboard"
+    | "/_requireAuth/_forwarding-test"
+    | "/_requireAuth/data"
+    | "/_requireAuth/permissions"
+    | "/login/habitat"
+    | "/org/create"
+    | "/org/join"
+    | "/_requireAuth/"
+    | "/_requireAuth/collections/$collection"
+    | "/_requireAuth/pear-test/view"
+    | "/_requireAuth/permissions/lexicons"
+    | "/_requireAuth/permissions/people"
+    | "/_requireAuth/blob-test/"
+    | "/_requireAuth/collections/"
+    | "/_requireAuth/org/"
+    | "/_requireAuth/pear-test/"
+    | "/_requireAuth/permissions/"
+    | "/_requireAuth/permissions/lexicons/$collection"
+    | "/_requireAuth/permissions/people/$did"
+    | "/_requireAuth/permissions/lexicons/";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  RequireAuthRoute: typeof RequireAuthRouteWithChildren
-  DevtoolsRoute: typeof DevtoolsRoute
-  ExploreRoute: typeof ExploreRoute
-  LoginRoute: typeof LoginRouteWithChildren
-  OauthLoginRoute: typeof OauthLoginRoute
-  OnboardRoute: typeof OnboardRoute
-  OrgCreateRoute: typeof OrgCreateRoute
-  OrgJoinRoute: typeof OrgJoinRoute
+  RequireAuthRoute: typeof RequireAuthRouteWithChildren;
+  DevtoolsRoute: typeof DevtoolsRoute;
+  ExploreRoute: typeof ExploreRoute;
+  LoginRoute: typeof LoginRouteWithChildren;
+  OauthLoginRoute: typeof OauthLoginRoute;
+  OnboardRoute: typeof OnboardRoute;
+  OrgCreateRoute: typeof OrgCreateRoute;
+  OrgJoinRoute: typeof OrgJoinRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/onboard': {
-      id: '/onboard'
-      path: '/onboard'
-      fullPath: '/onboard'
-      preLoaderRoute: typeof OnboardRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/oauth-login': {
-      id: '/oauth-login'
-      path: '/oauth-login'
-      fullPath: '/oauth-login'
-      preLoaderRoute: typeof OauthLoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/explore': {
-      id: '/explore'
-      path: '/explore'
-      fullPath: '/explore'
-      preLoaderRoute: typeof ExploreRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/devtools': {
-      id: '/devtools'
-      path: '/devtools'
-      fullPath: '/devtools'
-      preLoaderRoute: typeof DevtoolsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_requireAuth': {
-      id: '/_requireAuth'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof RequireAuthRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/_requireAuth/': {
-      id: '/_requireAuth/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof RequireAuthIndexRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/org/join': {
-      id: '/org/join'
-      path: '/org/join'
-      fullPath: '/org/join'
-      preLoaderRoute: typeof OrgJoinRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/org/create': {
-      id: '/org/create'
-      path: '/org/create'
-      fullPath: '/org/create'
-      preLoaderRoute: typeof OrgCreateRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/login/habitat': {
-      id: '/login/habitat'
-      path: '/habitat'
-      fullPath: '/login/habitat'
-      preLoaderRoute: typeof LoginHabitatRouteImport
-      parentRoute: typeof LoginRoute
-    }
-    '/_requireAuth/permissions': {
-      id: '/_requireAuth/permissions'
-      path: '/permissions'
-      fullPath: '/permissions'
-      preLoaderRoute: typeof RequireAuthPermissionsRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/data': {
-      id: '/_requireAuth/data'
-      path: '/data'
-      fullPath: '/data'
-      preLoaderRoute: typeof RequireAuthDataRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/_forwarding-test': {
-      id: '/_requireAuth/_forwarding-test'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof RequireAuthForwardingTestRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/permissions/': {
-      id: '/_requireAuth/permissions/'
-      path: '/'
-      fullPath: '/permissions/'
-      preLoaderRoute: typeof RequireAuthPermissionsIndexRouteImport
-      parentRoute: typeof RequireAuthPermissionsRoute
-    }
-    '/_requireAuth/pear-test/': {
-      id: '/_requireAuth/pear-test/'
-      path: '/pear-test'
-      fullPath: '/pear-test'
-      preLoaderRoute: typeof RequireAuthPearTestIndexRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/org/': {
-      id: '/_requireAuth/org/'
-      path: '/org'
-      fullPath: '/org'
-      preLoaderRoute: typeof RequireAuthOrgIndexRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/collections/': {
-      id: '/_requireAuth/collections/'
-      path: '/collections'
-      fullPath: '/collections'
-      preLoaderRoute: typeof RequireAuthCollectionsIndexRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/blob-test/': {
-      id: '/_requireAuth/blob-test/'
-      path: '/blob-test'
-      fullPath: '/blob-test'
-      preLoaderRoute: typeof RequireAuthBlobTestIndexRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/permissions/people': {
-      id: '/_requireAuth/permissions/people'
-      path: '/people'
-      fullPath: '/permissions/people'
-      preLoaderRoute: typeof RequireAuthPermissionsPeopleRouteImport
-      parentRoute: typeof RequireAuthPermissionsRoute
-    }
-    '/_requireAuth/permissions/lexicons': {
-      id: '/_requireAuth/permissions/lexicons'
-      path: '/lexicons'
-      fullPath: '/permissions/lexicons'
-      preLoaderRoute: typeof RequireAuthPermissionsLexiconsRouteImport
-      parentRoute: typeof RequireAuthPermissionsRoute
-    }
-    '/_requireAuth/pear-test/view': {
-      id: '/_requireAuth/pear-test/view'
-      path: '/pear-test/view'
-      fullPath: '/pear-test/view'
-      preLoaderRoute: typeof RequireAuthPearTestViewRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/collections/$collection': {
-      id: '/_requireAuth/collections/$collection'
-      path: '/collections/$collection'
-      fullPath: '/collections/$collection'
-      preLoaderRoute: typeof RequireAuthCollectionsCollectionRouteImport
-      parentRoute: typeof RequireAuthRoute
-    }
-    '/_requireAuth/permissions/lexicons/': {
-      id: '/_requireAuth/permissions/lexicons/'
-      path: '/'
-      fullPath: '/permissions/lexicons/'
-      preLoaderRoute: typeof RequireAuthPermissionsLexiconsIndexRouteImport
-      parentRoute: typeof RequireAuthPermissionsLexiconsRoute
-    }
-    '/_requireAuth/permissions/people/$did': {
-      id: '/_requireAuth/permissions/people/$did'
-      path: '/$did'
-      fullPath: '/permissions/people/$did'
-      preLoaderRoute: typeof RequireAuthPermissionsPeopleDidRouteImport
-      parentRoute: typeof RequireAuthPermissionsPeopleRoute
-    }
-    '/_requireAuth/permissions/lexicons/$collection': {
-      id: '/_requireAuth/permissions/lexicons/$collection'
-      path: '/$collection'
-      fullPath: '/permissions/lexicons/$collection'
-      preLoaderRoute: typeof RequireAuthPermissionsLexiconsCollectionRouteImport
-      parentRoute: typeof RequireAuthPermissionsLexiconsRoute
-    }
+    "/onboard": {
+      id: "/onboard";
+      path: "/onboard";
+      fullPath: "/onboard";
+      preLoaderRoute: typeof OnboardRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/oauth-login": {
+      id: "/oauth-login";
+      path: "/oauth-login";
+      fullPath: "/oauth-login";
+      preLoaderRoute: typeof OauthLoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/login": {
+      id: "/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof LoginRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/explore": {
+      id: "/explore";
+      path: "/explore";
+      fullPath: "/explore";
+      preLoaderRoute: typeof ExploreRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/devtools": {
+      id: "/devtools";
+      path: "/devtools";
+      fullPath: "/devtools";
+      preLoaderRoute: typeof DevtoolsRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_requireAuth": {
+      id: "/_requireAuth";
+      path: "";
+      fullPath: "";
+      preLoaderRoute: typeof RequireAuthRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/_requireAuth/": {
+      id: "/_requireAuth/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof RequireAuthIndexRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/org/join": {
+      id: "/org/join";
+      path: "/org/join";
+      fullPath: "/org/join";
+      preLoaderRoute: typeof OrgJoinRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/org/create": {
+      id: "/org/create";
+      path: "/org/create";
+      fullPath: "/org/create";
+      preLoaderRoute: typeof OrgCreateRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/login/habitat": {
+      id: "/login/habitat";
+      path: "/habitat";
+      fullPath: "/login/habitat";
+      preLoaderRoute: typeof LoginHabitatRouteImport;
+      parentRoute: typeof LoginRoute;
+    };
+    "/_requireAuth/permissions": {
+      id: "/_requireAuth/permissions";
+      path: "/permissions";
+      fullPath: "/permissions";
+      preLoaderRoute: typeof RequireAuthPermissionsRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/data": {
+      id: "/_requireAuth/data";
+      path: "/data";
+      fullPath: "/data";
+      preLoaderRoute: typeof RequireAuthDataRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/_forwarding-test": {
+      id: "/_requireAuth/_forwarding-test";
+      path: "";
+      fullPath: "";
+      preLoaderRoute: typeof RequireAuthForwardingTestRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/permissions/": {
+      id: "/_requireAuth/permissions/";
+      path: "/";
+      fullPath: "/permissions/";
+      preLoaderRoute: typeof RequireAuthPermissionsIndexRouteImport;
+      parentRoute: typeof RequireAuthPermissionsRoute;
+    };
+    "/_requireAuth/pear-test/": {
+      id: "/_requireAuth/pear-test/";
+      path: "/pear-test";
+      fullPath: "/pear-test";
+      preLoaderRoute: typeof RequireAuthPearTestIndexRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/org/": {
+      id: "/_requireAuth/org/";
+      path: "/org";
+      fullPath: "/org";
+      preLoaderRoute: typeof RequireAuthOrgIndexRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/collections/": {
+      id: "/_requireAuth/collections/";
+      path: "/collections";
+      fullPath: "/collections";
+      preLoaderRoute: typeof RequireAuthCollectionsIndexRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/blob-test/": {
+      id: "/_requireAuth/blob-test/";
+      path: "/blob-test";
+      fullPath: "/blob-test";
+      preLoaderRoute: typeof RequireAuthBlobTestIndexRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/permissions/people": {
+      id: "/_requireAuth/permissions/people";
+      path: "/people";
+      fullPath: "/permissions/people";
+      preLoaderRoute: typeof RequireAuthPermissionsPeopleRouteImport;
+      parentRoute: typeof RequireAuthPermissionsRoute;
+    };
+    "/_requireAuth/permissions/lexicons": {
+      id: "/_requireAuth/permissions/lexicons";
+      path: "/lexicons";
+      fullPath: "/permissions/lexicons";
+      preLoaderRoute: typeof RequireAuthPermissionsLexiconsRouteImport;
+      parentRoute: typeof RequireAuthPermissionsRoute;
+    };
+    "/_requireAuth/pear-test/view": {
+      id: "/_requireAuth/pear-test/view";
+      path: "/pear-test/view";
+      fullPath: "/pear-test/view";
+      preLoaderRoute: typeof RequireAuthPearTestViewRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/collections/$collection": {
+      id: "/_requireAuth/collections/$collection";
+      path: "/collections/$collection";
+      fullPath: "/collections/$collection";
+      preLoaderRoute: typeof RequireAuthCollectionsCollectionRouteImport;
+      parentRoute: typeof RequireAuthRoute;
+    };
+    "/_requireAuth/permissions/lexicons/": {
+      id: "/_requireAuth/permissions/lexicons/";
+      path: "/";
+      fullPath: "/permissions/lexicons/";
+      preLoaderRoute: typeof RequireAuthPermissionsLexiconsIndexRouteImport;
+      parentRoute: typeof RequireAuthPermissionsLexiconsRoute;
+    };
+    "/_requireAuth/permissions/people/$did": {
+      id: "/_requireAuth/permissions/people/$did";
+      path: "/$did";
+      fullPath: "/permissions/people/$did";
+      preLoaderRoute: typeof RequireAuthPermissionsPeopleDidRouteImport;
+      parentRoute: typeof RequireAuthPermissionsPeopleRoute;
+    };
+    "/_requireAuth/permissions/lexicons/$collection": {
+      id: "/_requireAuth/permissions/lexicons/$collection";
+      path: "/$collection";
+      fullPath: "/permissions/lexicons/$collection";
+      preLoaderRoute: typeof RequireAuthPermissionsLexiconsCollectionRouteImport;
+      parentRoute: typeof RequireAuthPermissionsLexiconsRoute;
+    };
   }
 }
 
 interface RequireAuthPermissionsLexiconsRouteChildren {
-  RequireAuthPermissionsLexiconsCollectionRoute: typeof RequireAuthPermissionsLexiconsCollectionRoute
-  RequireAuthPermissionsLexiconsIndexRoute: typeof RequireAuthPermissionsLexiconsIndexRoute
+  RequireAuthPermissionsLexiconsCollectionRoute: typeof RequireAuthPermissionsLexiconsCollectionRoute;
+  RequireAuthPermissionsLexiconsIndexRoute: typeof RequireAuthPermissionsLexiconsIndexRoute;
 }
 
 const RequireAuthPermissionsLexiconsRouteChildren: RequireAuthPermissionsLexiconsRouteChildren =
@@ -526,31 +526,31 @@ const RequireAuthPermissionsLexiconsRouteChildren: RequireAuthPermissionsLexicon
       RequireAuthPermissionsLexiconsCollectionRoute,
     RequireAuthPermissionsLexiconsIndexRoute:
       RequireAuthPermissionsLexiconsIndexRoute,
-  }
+  };
 
 const RequireAuthPermissionsLexiconsRouteWithChildren =
   RequireAuthPermissionsLexiconsRoute._addFileChildren(
     RequireAuthPermissionsLexiconsRouteChildren,
-  )
+  );
 
 interface RequireAuthPermissionsPeopleRouteChildren {
-  RequireAuthPermissionsPeopleDidRoute: typeof RequireAuthPermissionsPeopleDidRoute
+  RequireAuthPermissionsPeopleDidRoute: typeof RequireAuthPermissionsPeopleDidRoute;
 }
 
 const RequireAuthPermissionsPeopleRouteChildren: RequireAuthPermissionsPeopleRouteChildren =
   {
     RequireAuthPermissionsPeopleDidRoute: RequireAuthPermissionsPeopleDidRoute,
-  }
+  };
 
 const RequireAuthPermissionsPeopleRouteWithChildren =
   RequireAuthPermissionsPeopleRoute._addFileChildren(
     RequireAuthPermissionsPeopleRouteChildren,
-  )
+  );
 
 interface RequireAuthPermissionsRouteChildren {
-  RequireAuthPermissionsLexiconsRoute: typeof RequireAuthPermissionsLexiconsRouteWithChildren
-  RequireAuthPermissionsPeopleRoute: typeof RequireAuthPermissionsPeopleRouteWithChildren
-  RequireAuthPermissionsIndexRoute: typeof RequireAuthPermissionsIndexRoute
+  RequireAuthPermissionsLexiconsRoute: typeof RequireAuthPermissionsLexiconsRouteWithChildren;
+  RequireAuthPermissionsPeopleRoute: typeof RequireAuthPermissionsPeopleRouteWithChildren;
+  RequireAuthPermissionsIndexRoute: typeof RequireAuthPermissionsIndexRoute;
 }
 
 const RequireAuthPermissionsRouteChildren: RequireAuthPermissionsRouteChildren =
@@ -560,24 +560,24 @@ const RequireAuthPermissionsRouteChildren: RequireAuthPermissionsRouteChildren =
     RequireAuthPermissionsPeopleRoute:
       RequireAuthPermissionsPeopleRouteWithChildren,
     RequireAuthPermissionsIndexRoute: RequireAuthPermissionsIndexRoute,
-  }
+  };
 
 const RequireAuthPermissionsRouteWithChildren =
   RequireAuthPermissionsRoute._addFileChildren(
     RequireAuthPermissionsRouteChildren,
-  )
+  );
 
 interface RequireAuthRouteChildren {
-  RequireAuthForwardingTestRoute: typeof RequireAuthForwardingTestRoute
-  RequireAuthDataRoute: typeof RequireAuthDataRoute
-  RequireAuthPermissionsRoute: typeof RequireAuthPermissionsRouteWithChildren
-  RequireAuthIndexRoute: typeof RequireAuthIndexRoute
-  RequireAuthCollectionsCollectionRoute: typeof RequireAuthCollectionsCollectionRoute
-  RequireAuthPearTestViewRoute: typeof RequireAuthPearTestViewRoute
-  RequireAuthBlobTestIndexRoute: typeof RequireAuthBlobTestIndexRoute
-  RequireAuthCollectionsIndexRoute: typeof RequireAuthCollectionsIndexRoute
-  RequireAuthOrgIndexRoute: typeof RequireAuthOrgIndexRoute
-  RequireAuthPearTestIndexRoute: typeof RequireAuthPearTestIndexRoute
+  RequireAuthForwardingTestRoute: typeof RequireAuthForwardingTestRoute;
+  RequireAuthDataRoute: typeof RequireAuthDataRoute;
+  RequireAuthPermissionsRoute: typeof RequireAuthPermissionsRouteWithChildren;
+  RequireAuthIndexRoute: typeof RequireAuthIndexRoute;
+  RequireAuthCollectionsCollectionRoute: typeof RequireAuthCollectionsCollectionRoute;
+  RequireAuthPearTestViewRoute: typeof RequireAuthPearTestViewRoute;
+  RequireAuthBlobTestIndexRoute: typeof RequireAuthBlobTestIndexRoute;
+  RequireAuthCollectionsIndexRoute: typeof RequireAuthCollectionsIndexRoute;
+  RequireAuthOrgIndexRoute: typeof RequireAuthOrgIndexRoute;
+  RequireAuthPearTestIndexRoute: typeof RequireAuthPearTestIndexRoute;
 }
 
 const RequireAuthRouteChildren: RequireAuthRouteChildren = {
@@ -591,21 +591,21 @@ const RequireAuthRouteChildren: RequireAuthRouteChildren = {
   RequireAuthCollectionsIndexRoute: RequireAuthCollectionsIndexRoute,
   RequireAuthOrgIndexRoute: RequireAuthOrgIndexRoute,
   RequireAuthPearTestIndexRoute: RequireAuthPearTestIndexRoute,
-}
+};
 
 const RequireAuthRouteWithChildren = RequireAuthRoute._addFileChildren(
   RequireAuthRouteChildren,
-)
+);
 
 interface LoginRouteChildren {
-  LoginHabitatRoute: typeof LoginHabitatRoute
+  LoginHabitatRoute: typeof LoginHabitatRoute;
 }
 
 const LoginRouteChildren: LoginRouteChildren = {
   LoginHabitatRoute: LoginHabitatRoute,
-}
+};
 
-const LoginRouteWithChildren = LoginRoute._addFileChildren(LoginRouteChildren)
+const LoginRouteWithChildren = LoginRoute._addFileChildren(LoginRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   RequireAuthRoute: RequireAuthRouteWithChildren,
@@ -616,7 +616,7 @@ const rootRouteChildren: RootRouteChildren = {
   OnboardRoute: OnboardRoute,
   OrgCreateRoute: OrgCreateRoute,
   OrgJoinRoute: OrgJoinRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
