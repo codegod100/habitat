@@ -276,7 +276,7 @@ func run(_ context.Context, cmd *cli.Command) error {
 	}
 
 	// Server for org management routes
-	orgServer, err := org.NewServer(orgStore, oauthServer, pear, domain)
+	orgServer, err := org.NewServer(orgStore, oauthServer, pear, domain, dir)
 	if err != nil {
 		log.Fatal().Err(err).Msgf("unable to setup org server for domain: %s", domain)
 	}
