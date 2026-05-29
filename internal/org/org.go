@@ -115,7 +115,10 @@ func NewOrg(
 	}, nil
 }
 
-func (s *orgImpl) GetMetadata(ctx context.Context, domain string) habitat.NetworkHabitatOrgGetMetadataOutput {
+func (s *orgImpl) GetMetadata(
+	ctx context.Context,
+	domain string,
+) habitat.NetworkHabitatOrgGetMetadataOutput {
 	return habitat.NetworkHabitatOrgGetMetadataOutput{
 		Name:            s.orgName,
 		LoginMethod:     string(s.loginMethod),
