@@ -5,11 +5,13 @@ import (
 	"encoding/json"
 	"errors"
 	"net/http"
+	"strings"
 	"time"
 
 	"github.com/bluesky-social/indigo/atproto/identity"
 	"github.com/bluesky-social/indigo/atproto/syntax"
 	"github.com/bradenaw/juniper/xslices"
+	"github.com/gorilla/schema"
 	"github.com/habitat-network/habitat/api/habitat"
 	"github.com/habitat-network/habitat/internal/authn"
 	"github.com/habitat-network/habitat/internal/pear"
@@ -23,18 +25,20 @@ var errNotMemberOfOrg = errors.New("not a member of an organization")
 // Serve org-specific APIs
 // Server does both authn and authz for these routes
 type Server struct {
-	store  Store
-	auth   authn.Method
-	pear   pear.Pear
-	domain string
+	store   Store
+	auth    authn.Method
+	pear    pear.Pear
+	domain  string
+	decoder *schema.Decoder
 }
 
 func NewServer(store Store, auth authn.Method, p pear.Pear, domain string) (*Server, error) {
 	return &Server{
-		store:  store,
-		auth:   auth,
-		pear:   p,
-		domain: domain,
+		store:   store,
+		auth:    auth,
+		pear:    p,
+		domain:  domain,
+		decoder: schema.NewDecoder(),
 	}, nil
 }
 
@@ -47,28 +51,53 @@ func (s *Server) IsMember(ctx context.Context, member syntax.DID) (bool, error) 
 	return true, nil
 }
 
+func (s *Server) validateOrgToken(ctx context.Context, orgID string, token string) (Org, error) {
+	org, err := s.store.GetOrg(ctx, orgID)
+	if err != nil {
+		return nil, err
+	}
+
+	// Org found, validate token.
+	err = org.ValidateAdminSignedToken(ctx, token)
+	if err != nil {
+		return nil, err
+	}
+
+	return org, nil
+}
+
 func (s *Server) GetMetadata(w http.ResponseWriter, r *http.Request) {
-	caller, ok := authn.Validate(w, r, s.auth)
-	if !ok {
+	var params habitat.NetworkHabitatOrgGetMetadataParams
+	err := s.decoder.Decode(&params, r.URL.Query())
+	if err != nil {
+		utils.LogAndHTTPError(w, err, "parsing url", http.StatusBadRequest)
 		return
 	}
 
-	org, err := s.store.GetOrgForDID(r.Context(), caller)
-	if errors.Is(err, ErrMemberNotFound) {
-		utils.LogAndHTTPError(w, err, errNotMemberOfOrg.Error(), http.StatusNotFound)
-		return
-	} else if err != nil {
-		utils.LogAndHTTPError(w, err, "getting organization", http.StatusInternalServerError)
-		return
-	}
+	orgID := params.OrgId
+	var org Org
+	// Either orgID is supplied in query params and the signed token is passed up for authn method
+	if orgID != "" {
+		org, err = s.validateOrgToken(r.Context(), orgID, strings.TrimPrefix(r.Header.Get("Authorization"), "Bearer "))
+	} else {
+		// Or regular authn via authenticated caller
+		caller, ok := authn.Validate(w, r, s.auth)
+		if !ok {
+			return
+		}
 
-	if _, isEveryone := org.(*everyoneOrg); isEveryone {
-		w.WriteHeader(http.StatusNotFound)
-		return
+		org, err = s.store.GetOrgForDID(r.Context(), caller)
+		if errors.Is(err, ErrMemberNotFound) {
+			utils.LogAndHTTPError(w, err, errNotMemberOfOrg.Error(), http.StatusNotFound)
+			return
+		} else if err != nil {
+			utils.LogAndHTTPError(w, err, "getting organization", http.StatusInternalServerError)
+			return
+		}
+
 	}
 
 	meta := org.GetMetadata(r.Context(), s.domain)
-
 	w.Header().Set("Content-Type", "application/json")
 	if err := json.NewEncoder(w).Encode(meta); err != nil {
 		utils.LogAndHTTPError(w, err, "encoding response", http.StatusInternalServerError)
@@ -369,6 +398,15 @@ func (s *Server) IssueInviteToken(w http.ResponseWriter, r *http.Request) {
 	org, err := s.store.GetOrgForDID(r.Context(), caller)
 	if err != nil {
 		utils.LogAndHTTPError(w, err, "getting organization", http.StatusInternalServerError)
+		return
+	}
+
+	// authz: calelr must be admin
+	if ok, err := org.IsAdmin(r.Context(), caller); !ok {
+		utils.LogAndHTTPError(w, err, "not authorized", http.StatusUnauthorized)
+		return
+	} else if err != nil {
+		utils.LogAndHTTPError(w, err, "checking IsAdmin", http.StatusInternalServerError)
 		return
 	}
 

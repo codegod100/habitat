@@ -14,6 +14,11 @@ import (
 // Create an org that has everyone for instances that don't belong to an org, they just host pear servers for people.
 type everyoneOrg struct{}
 
+// ValidateAdminSignedToken implements [Org].
+func (e *everyoneOrg) ValidateAdminSignedToken(ctx context.Context, token string) error {
+	return ErrNotSupportedPublic
+}
+
 var (
 	ErrNotSupportedPublic = errors.New("method not supported on public org")
 )
@@ -24,7 +29,11 @@ func (e *everyoneOrg) LoginMethod(_ context.Context) LoginMethod {
 
 // GetMetadata implements Org.
 func (e *everyoneOrg) GetMetadata(_ context.Context, domain string) habitat.NetworkHabitatOrgGetMetadataOutput {
-	return habitat.NetworkHabitatOrgGetMetadataOutput{}
+	return habitat.NetworkHabitatOrgGetMetadataOutput{
+		Description: "the default org everyone with a personal account belongs to; no-op",
+		LoginMethod: "at protocol",
+		Name:        "default organization",
+	}
 }
 
 // AddAdmin implements Org.
