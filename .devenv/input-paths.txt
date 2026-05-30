@@ -1,0 +1,9 @@
+/home/nandi/.config/nixpkgs/overlays
+/home/nandi/.config/nixpkgs/overlays.nix
+/home/nandi/code/habitat/.devenv/bootstrap/bootstrapLib.nix
+/home/nandi/code/habitat/.devenv/bootstrap/default.nix
+/home/nandi/code/habitat/.devenv/bootstrap/resolve-lock.nix
+/home/nandi/code/habitat/devenv.local.nix
+/home/nandi/code/habitat/devenv.lock
+/home/nandi/code/habitat/devenv.nix
+/home/nandi/code/habitat/.env

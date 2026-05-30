@@ -36,6 +36,7 @@ import type {
   NetworkHabitatOrgMintMemberIdentity,
 } from "api";
 import { AuthManager } from "./authManager";
+import { normalizeOrigin } from "./origin";
 import { DPoPOptions } from "openid-client";
 
 type Query<
@@ -305,7 +306,7 @@ const unauthedRequest = (
   if (!headers.has("content-type")) {
     headers.set("content-type", "application/json");
   }
-  return fetch(`https://${options.domain}/xrpc/${endpoint}`, {
+  return fetch(`${normalizeOrigin(options.domain)}/xrpc/${endpoint}`, {
     method: "POST",
     body: JSON.stringify(params),
     headers,

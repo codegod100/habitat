@@ -26,23 +26,23 @@ type loginTokenClaims struct {
 // LoginProvider wraps Store and implements login.Provider for habitat-hosted member identities.
 type LoginProvider struct {
 	store          Store
-	pearDomain     string
-	frontendDomain string
+	pearOrigin     string
+	frontendOrigin string
 	signingSecret  []byte
 	dir            identity.Directory
 }
 
 func NewLoginProvider(
 	store Store,
-	pearDomain string,
-	frontendDomain string,
+	pearOrigin string,
+	frontendOrigin string,
 	signingSecret []byte,
 	dir identity.Directory,
 ) *LoginProvider {
 	return &LoginProvider{
 		store:          store,
-		pearDomain:     pearDomain,
-		frontendDomain: frontendDomain,
+		pearOrigin:     pearOrigin,
+		frontendOrigin: frontendOrigin,
 		signingSecret:  signingSecret,
 		dir:            dir,
 	}
@@ -55,7 +55,7 @@ func (p *LoginProvider) Authorize(
 	id *identity.Identity,
 	_ string,
 ) (string, []byte, error) {
-	redirect := "https://" + p.frontendDomain + "/login/habitat?handle=" + url.QueryEscape(
+	redirect := p.frontendOrigin + "/login/habitat?handle=" + url.QueryEscape(
 		string(id.Handle),
 	)
 	return redirect, nil, nil
@@ -135,7 +135,7 @@ func (p *LoginProvider) HandlePasswordLogin(w http.ResponseWriter, r *http.Reque
 
 	w.Header().Set("Content-Type", "application/json")
 	err = json.NewEncoder(w).Encode(habitat.NetworkHabitatOrgLoginMemberOutput{
-		CallbackURL: "https://" + p.pearDomain + "/oauth-callback?code=" + token,
+		CallbackURL: p.pearOrigin + "/oauth-callback?code=" + token,
 	})
 	if err != nil {
 		http.Error(w, "encoding response", http.StatusInternalServerError)

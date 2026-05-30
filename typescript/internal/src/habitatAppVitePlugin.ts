@@ -1,5 +1,6 @@
 import generateFile from "vite-plugin-generate-file";
 import clientMetadata from "./clientMetadata";
+import { normalizeOrigin } from "./origin";
 import type { Plugin } from "vite";
 import util from "node:util";
 import tailwindcss from "@tailwindcss/vite";
@@ -33,13 +34,19 @@ export default function habitatAppPlugin(options?: {
   const domain = options?.domain ?? cliArgs.values.domain;
   const habitatDomain = options?.habitatDomain ?? cliArgs.values.habitatDomain;
   const hashRouting = options?.hashRouting ?? !!process.env.HASH_ROUTING;
+  const disableDevtools = /^(1|true)$/i.test(
+    process.env.DISABLE_TANSTACK_DEVTOOLS ?? "",
+  );
+  const baseUrl = domain ? new URL(normalizeOrigin(domain)) : undefined;
 
   return [
-    ...devtools({
-      eventBusConfig: {
-        port: parseInt(process.env.DEVTOOLS_PORT ?? "42069", 10),
-      },
-    }),
+    ...(!disableDevtools
+      ? devtools({
+          eventBusConfig: {
+            port: parseInt(process.env.DEVTOOLS_PORT ?? "42069", 10),
+          },
+        })
+      : []),
     ...tailwindcss(),
     {
       name: "habitat-app-config",
@@ -52,10 +59,15 @@ export default function habitatAppPlugin(options?: {
               : "undefined",
             __HASH_ROUTING__: hashRouting ? "true" : "false",
           },
-          base: domain ? `https://${domain}/` : "/",
+          base: baseUrl ? `${baseUrl.origin}${baseUrl.pathname}` : "/",
           server: {
             host: true,
-            allowedHosts: [".ts.net", ".local.habitat.network"],
+            allowedHosts: [
+              ".ts.net",
+              ".local.habitat.network",
+              ".localhost",
+              "localhost",
+            ],
             port: process.env.SERVER_PORT
               ? parseInt(process.env.SERVER_PORT, 10)
               : undefined,

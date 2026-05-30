@@ -51,8 +51,8 @@ type hive struct {
 	// "members" in alice.members.sf.club and "" in alice.sf.club
 	memberDomain string
 
-	// The domain at which identity's pear is hosted at (what goes in the #habitat) service in DID doc
-	pearDomain string
+	// The origin at which identity's pear is hosted at (what goes in the #habitat) service in DID doc.
+	pearOrigin string
 
 	// The backing data store for hive
 	store *store
@@ -61,7 +61,7 @@ type hive struct {
 var _ Hive = &hive{}
 
 // toIdentity builds an identity.Identity from a stored IdentPublic and its known DID.
-func idTemplateBuilder(memberDomain, pearDomain string) idTemplate {
+func idTemplateBuilder(memberDomain, pearOrigin string) idTemplate {
 	return func(handleInternal, opaqueID, signingPublicKey string) *identity.Identity {
 		handle := syntax.Handle(handleInternal + "." + memberDomain)
 		DID := syntax.DID("did:web:" + opaqueID + "." + memberDomain)
@@ -78,22 +78,22 @@ func idTemplateBuilder(memberDomain, pearDomain string) idTemplate {
 			Services: map[string]identity.ServiceEndpoint{
 				"habitat": {
 					Type: "HabitatServer",
-					URL:  "https://" + pearDomain,
+					URL:  pearOrigin,
 				},
 			},
 		}
 	}
 }
 
-func NewHive(memberDomain string, pearDomain string, db *gorm.DB) (Hive, error) {
-	template := idTemplateBuilder(memberDomain, pearDomain)
+func NewHive(memberDomain string, pearOrigin string, db *gorm.DB) (Hive, error) {
+	template := idTemplateBuilder(memberDomain, pearOrigin)
 	store, err := newStore(db, template)
 	if err != nil {
 		return nil, err
 	}
 	h := &hive{
 		memberDomain: memberDomain,
-		pearDomain:   pearDomain,
+		pearOrigin:   pearOrigin,
 		store:        store,
 		// TODO: add a cache directory here
 	}
@@ -180,7 +180,7 @@ func (h *hive) MintIdentity(
 func (h *hive) WithTx(tx *gorm.DB) Hive {
 	return &hive{
 		memberDomain: h.memberDomain,
-		pearDomain:   h.pearDomain,
+		pearOrigin:   h.pearOrigin,
 		store:        &store{db: tx, template: h.store.template},
 	}
 }

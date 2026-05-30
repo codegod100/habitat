@@ -1,4 +1,5 @@
 import clientMetadata from "./clientMetadata";
+import { normalizeOrigin } from "./origin";
 import * as client from "openid-client";
 import { decodeJwt } from "jose";
 import { create, StoreApi } from "zustand";
@@ -29,15 +30,16 @@ export class AuthManager {
     onUnauthenticated: () => void,
   ) {
     const { client_id } = clientMetadata(appName, domain);
+    const serverOrigin = normalizeOrigin(serverDomain);
     this.config = new client.Configuration(
       {
-        issuer: `https://${serverDomain}/oauth/authorize`,
-        authorization_endpoint: `https://${serverDomain}/oauth/authorize`,
-        token_endpoint: `https://${serverDomain}/oauth/token`,
+        issuer: `${serverOrigin}/oauth/authorize`,
+        authorization_endpoint: `${serverOrigin}/oauth/authorize`,
+        token_endpoint: `${serverOrigin}/oauth/token`,
       },
       client_id,
     );
-    this.serverDomain = serverDomain;
+    this.serverDomain = serverOrigin;
     this.store = create(
       persist<{ authInfo: AuthInfo | undefined }>(
         () => ({ authInfo: undefined }),
@@ -171,7 +173,7 @@ export class AuthManager {
     const response = await client.fetchProtectedResource(
       this.config,
       authInfo.accessToken,
-      new URL(url, `https://${this.serverDomain}`),
+      new URL(url, this.serverDomain),
       method,
       body,
       headers,

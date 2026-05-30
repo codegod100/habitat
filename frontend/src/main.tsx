@@ -9,6 +9,7 @@ import {
 import { routeTree } from "./routeTree.gen";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { reportWebVitals, AuthManager } from "internal";
+import { normalizeOrigin } from "internal/origin";
 
 const authManager = new AuthManager(
   "Habitat",
@@ -21,7 +22,7 @@ const authManager = new AuthManager(
 );
 const queryClient = new QueryClient();
 
-const domainUrl = new URL(`https://${__DOMAIN__}`);
+const domainUrl = new URL(normalizeOrigin(__DOMAIN__));
 
 // Create a new router instance
 const router = createRouter({

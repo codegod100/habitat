@@ -12,6 +12,10 @@
       "types": "./src/index.ts",
       "import": "./src/index.ts"
     },
+    "./origin": {
+      "types": "./src/origin.ts",
+      "import": "./src/origin.ts"
+    },
     "./habitatAppVitePlugin": {
       "types": "./dist/habitatAppVitePlugin.d.ts",
       "import": "./dist/habitatAppVitePlugin.js"

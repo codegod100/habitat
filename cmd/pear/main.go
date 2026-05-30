@@ -142,18 +142,19 @@ func run(_ context.Context, cmd *cli.Command) error {
 		log.Fatal().Err(err).Msg("unable to setup pds cred store")
 	}
 
-	domain := cmd.String(fDomain)
+	domainOrigin := utils.NormalizeOrigin(cmd.String(fDomain))
+	domainHost := utils.HostnameFromAddress(cmd.String(fDomain))
 	var clientUri string
 	if cmd.String(fPdsOauthClientUri) != "" {
-		clientUri = "https://" + cmd.String(fPdsOauthClientUri)
+		clientUri = utils.NormalizeOrigin(cmd.String(fPdsOauthClientUri))
 	}
 	if clientUri == "" {
-		clientUri = "https://" + domain
+		clientUri = domainOrigin
 	}
 	oauthClient, err := pdsclient.NewPdsOAuthClient(
 		clientUri+"/client-metadata.json",   /*clientId*/
 		clientUri,                           /*clientUri*/
-		"https://"+domain+"/oauth-callback", /*redirectUri*/
+		domainOrigin+"/oauth-callback",      /*redirectUri*/
 		cmd.String(fOauthClientSecret),
 		meter,
 	)
@@ -173,18 +174,20 @@ func run(_ context.Context, cmd *cli.Command) error {
 
 	hiveDomain := cmd.String(fHiveDomain)
 	if hiveDomain == "" {
-		hiveDomain = domain
+		hiveDomain = domainHost
+	} else {
+		hiveDomain = utils.HostnameFromAddress(hiveDomain)
 	}
 
 	// hive is the identity minting service for orgs.
-	orgHive, err := hive.NewHive(hiveDomain, domain, db)
+	orgHive, err := hive.NewHive(hiveDomain, domainOrigin, db)
 	if err != nil {
 		log.Fatal().Err(err).Msg("unable to setup hive (identity service for org)")
 	}
 	dir := identity.DefaultDirectory()
 
 	// orgStore manages all orgs on this instance (managed orgs + everyone org for external DIDs)
-	orgStore, err := org.NewStore(db, orgHive, dir, domain)
+	orgStore, err := org.NewStore(db, orgHive, dir, domainOrigin)
 	if err != nil {
 		log.Fatal().Err(err).Msg("unable to setup org store")
 	}
@@ -206,8 +209,8 @@ func run(_ context.Context, cmd *cli.Command) error {
 	}
 	orgLoginProvider := org.NewLoginProvider(
 		orgStore,
-		cmd.String(fDomain),
-		cmd.String(fFrontendDomain),
+		domainOrigin,
+		utils.NormalizeOrigin(cmd.String(fFrontendDomain)),
 		oauthSecret,
 		dir,
 	)
@@ -222,7 +225,7 @@ func run(_ context.Context, cmd *cli.Command) error {
 		googleProvider, err := login.NewGoogleProvider(
 			googleClientID,
 			googleClientSecret,
-			"https://"+domain+"/oauth-callback",
+			domainOrigin+"/oauth-callback",
 			db,
 			credKey,
 		)
@@ -349,7 +352,7 @@ func run(_ context.Context, cmd *cli.Command) error {
 	*/
 
 	// always public routes
-	mux.HandleFunc("/.well-known/did.json", serveDid(domain))
+	mux.HandleFunc("/.well-known/did.json", serveDid(hiveDomain, domainOrigin))
 	mux.HandleFunc("/client-metadata.json", serveClientMetadata(oauthClient))
 
 	// TODO: who is allowed to call the oauth handlers in an org?
@@ -498,7 +501,7 @@ func run(_ context.Context, cmd *cli.Command) error {
 	return err
 }
 
-func serveDid(domain string) http.HandlerFunc {
+func serveDid(didDomain string, serviceOrigin string) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		template := `{
   "id": "did:web:%s",
@@ -510,12 +513,12 @@ func serveDid(domain string) http.HandlerFunc {
   "service": [
     {
       "id": "#habitat",
-      "serviceEndpoint": "https://%s",
+      "serviceEndpoint": "%s",
       "type": "HabitatServer"
     }
   ]
 }`
-		_, err := fmt.Fprintf(w, template, domain, domain)
+		_, err := fmt.Fprintf(w, template, didDomain, serviceOrigin)
 		if err != nil {
 			http.Error(w, err.Error(), http.StatusInternalServerError)
 			return
@@ -594,8 +597,7 @@ func setupNode(
 	dir identity.Directory,
 ) node.Node {
 	serviceName := cmd.String(fServiceName)
-	domain := cmd.String(fDomain)
-	serviceEndpoint := "https://" + domain
+	serviceEndpoint := utils.NormalizeOrigin(cmd.String(fDomain))
 	xrpcCh := xrpcchannel.NewServiceProxyXrpcChannel(serviceName, clientFactory, dir)
 	return node.New(
 		serviceName,

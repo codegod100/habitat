@@ -44,7 +44,7 @@ type storeImpl struct {
 	db         *gorm.DB
 	hive       hive.Hive
 	dir        identity.Directory
-	pearDomain string
+	pearOrigin string
 	everyone   Org
 }
 
@@ -55,7 +55,7 @@ func NewStore(
 	db *gorm.DB,
 	hve hive.Hive,
 	dir identity.Directory,
-	pearDomain string,
+	pearOrigin string,
 ) (Store, error) {
 	if err := db.AutoMigrate(&organization{}, &member{}, &spentToken{}); err != nil {
 		return nil, err
@@ -64,7 +64,7 @@ func NewStore(
 		db:         db,
 		hive:       hve,
 		dir:        dir,
-		pearDomain: pearDomain,
+		pearOrigin: pearOrigin,
 		everyone:   NewEveryoneOrg(),
 	}, nil
 }
@@ -107,7 +107,7 @@ func (s *storeImpl) GetOrgForDID(ctx context.Context, did syntax.DID) (Org, erro
 	}
 
 	svc, hasHabitat := id.Services["habitat"]
-	if hasHabitat && svc.URL == "https://"+s.pearDomain {
+	if hasHabitat && svc.URL == s.pearOrigin {
 		return nil, ErrMemberNotFound
 	}
 

@@ -38,9 +38,7 @@ export const Route = createFileRoute("/_requireAuth/")({
     );
     const collections = data.collections.slice(0, 3); // Just show the first three in the preview
 
-    const apps = appData.apps.filter(
-      (app) => app.clientUri !== `https://${__DOMAIN__}`,
-    );
+    const apps = appData.apps.filter((app) => app.clientUri !== window.location.origin);
     return { collections, apps: apps };
   },
   pendingComponent: () => <p>Loading...</p>,
